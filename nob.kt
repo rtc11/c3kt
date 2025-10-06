@@ -22,7 +22,6 @@ fun main(args: Array<String>) {
         libs = setOf()
     }
 
-    // nob.exec("gcc", "-shared", "-fPIC", "-o", "out/lib.dylib", "src/lib.c")
     nob.exec("c3c", "dynamic-lib", "src/lib.c3", "-o", "out/lib")
 
     nob.compile(c3)
