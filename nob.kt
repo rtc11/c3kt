@@ -14,18 +14,20 @@ const val DEBUG = false
 const val INFO = false
 
 fun main(args: Array<String>) {
+    val start_time = System.nanoTime()
     val nob = Nob.new(args)
 
     val c3 = nob.module {
         src = "src"
         name = "c3"
-        libs = setOf()
     }
 
     nob.exec("c3c", "dynamic-lib", "src/lib.c3", "-o", "out/lib")
 
     nob.compile(c3)
-    nob.run(c3, "C3Kt")
+    nob.run(c3, "MainKt")
+
+    println("done ${stop(start_time)}")
     nob.exit()
 }
 
